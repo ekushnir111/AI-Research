@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/mini-ars/integrity_report.schema.json",
+  "title": "Integrity Report (mini-ars)",
+  "description": "Output of integrity_gate.run. Structured machine-readable report of 7-mode failure checklist (M2/M4/M7 subset in mini-ars). Acknowledgement fields gate pipeline advancement.",
+
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pipeline_root", "verdict", "mode_results", "overrides"],
+  "properties": {
+    "pipeline_root": { "type": "string" },
+    "verdict": { "enum": ["PASS", "FAIL", "OVERRIDDEN"] },
+    "mode_results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["mode", "verdict", "findings"],
+        "properties": {
+          "mode": { "type": "string", "pattern": "^M[0-9]+$" },
+          "verdict": { "enum": ["CLEAR", "SUSPECTED", "INSUFFICIENT_EVIDENCE"] },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true,
+              "required": ["reason"],
+              "properties": { "reason": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["mode", "rationale", "user", "at"],
+        "properties": {
+          "mode": { "type": "string", "pattern": "^M[0-9]+$" },
+          "rationale": { "type": "string", "minLength": 10 },
+          "user": { "type": "string", "minLength": 1 },
+          "at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "acknowledged_at": { "type": ["string", "null"], "format": "date-time" },
+    "acknowledged_by": { "type": ["string", "null"] }
+  }
+}

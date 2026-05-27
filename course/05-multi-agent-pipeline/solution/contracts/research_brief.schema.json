@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/mini-ars/research_brief.schema.json",
+  "title": "Research Brief (mini-ars)",
+  "description": "Re-exported from Module 04 so Module 05 can validate phase-1 output.",
+
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["topic", "candidate_questions", "keywords"],
+  "properties": {
+    "topic": { "type": "string", "minLength": 12, "maxLength": 280 },
+    "candidate_questions": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/candidate_question" }
+    },
+    "keywords": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": { "type": "string", "minLength": 2, "maxLength": 80 }
+    }
+  },
+  "$defs": {
+    "candidate_question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "feasible", "novel", "relevant", "avg"],
+      "properties": {
+        "id":       { "type": "string", "pattern": "^Q[1-3]$" },
+        "text":     { "type": "string", "minLength": 8, "maxLength": 240 },
+        "feasible": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "novel":    { "type": "integer", "minimum": 1, "maximum": 5 },
+        "relevant": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "avg":      { "type": "number",  "minimum": 1, "maximum": 5 }
+      }
+    }
+  }
+}

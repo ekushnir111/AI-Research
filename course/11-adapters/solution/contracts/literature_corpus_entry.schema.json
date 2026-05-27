@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/mini-ars/literature_corpus_entry.schema.json",
+  "title": "Literature Corpus Entry (mini-ars)",
+  "description": "One entry produced by an adapter. Mirrors shared/contracts/passport/literature_corpus_entry.schema.json with only the required core fields.",
+
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["citation_key", "family", "year", "title", "source_pointer", "obtained_via", "obtained_at"],
+  "properties": {
+    "citation_key": { "type": "string", "pattern": "^[a-z][a-z0-9_]*[0-9]{4}$" },
+    "family": { "type": "string", "minLength": 1 },
+    "year": { "type": "integer", "minimum": 1900, "maximum": 2100 },
+    "title": { "type": "string", "minLength": 1 },
+    "source_pointer": { "type": "string", "minLength": 1 },
+    "obtained_via": { "type": "string", "minLength": 1 },
+    "obtained_at": { "type": "string", "format": "date-time" },
+    "doi": { "type": "string" },
+    "venue": { "type": "string" }
+  }
+}

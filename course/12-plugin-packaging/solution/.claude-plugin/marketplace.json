@@ -1,0 +1,17 @@
+{
+  "name": "mini-ars",
+  "owner": {
+    "name": "ARS Course Learner",
+    "url": "https://github.com/<you>"
+  },
+  "description": "mini-ARS marketplace — pedagogical reference plugin built across the ARS course.",
+  "plugins": [
+    {
+      "name": "mini-ars",
+      "source": "./",
+      "description": "1 skill, 3 modes, full mini-orchestrator. Pedagogical reference.",
+      "version": "0.1.0",
+      "license": "CC-BY-NC-4.0"
+    }
+  ]
+}

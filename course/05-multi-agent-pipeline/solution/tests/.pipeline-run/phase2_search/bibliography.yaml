@@ -1,0 +1,25 @@
+- id: S01
+  citation: Patel, R. & Chen, L. (2024). Empirical study of The phenomenon of remote
+    mentorship of early-career engineer. JET, 41(3), 220-238.
+  tier: 1
+  relevance: core
+- id: S02
+  citation: Okafor, A. (2023). Survey methods for The phenomenon of remote mentorship
+    of early-career engineer. MIS Quarterly, 47(2), 88-110.
+  tier: 2
+  relevance: supporting
+- id: S03
+  citation: Yamamoto, K. et al. (2022). Longitudinal evidence on The phenomenon of
+    remote mentorship of early-career engineer. CHI '22.
+  tier: 1
+  relevance: core
+- id: S04
+  citation: Singh, P. (2021). Qualitative findings on The phenomenon of remote mentorship
+    of early-career engineer. Org Studies, 42, 511-540.
+  tier: 2
+  relevance: supporting
+- id: S05
+  citation: Khan, M. & Lee, J. (2025). Meta-analysis of The phenomenon of remote mentorship
+    of early-career engineer. ACM Comp Surveys, 57, 1-32.
+  tier: 1
+  relevance: core

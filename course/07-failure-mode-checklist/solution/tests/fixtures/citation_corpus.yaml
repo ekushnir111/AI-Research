@@ -1,0 +1,8 @@
+# Fixture corpus for MockVerifier. Each entry is a substring; a citation
+# matches if any entry is a substring of the citation string.
+- "Patel, R. & Chen, L. (2024)"
+- "Chen, L. (2023)"
+- "Okafor, A. (2022)"
+- "Singh, P. (2021)"
+- "Khan, M. & Lee, J. (2025)"
+- "Yamamoto, K. et al. (2022)"

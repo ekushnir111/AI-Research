@@ -1,0 +1,18 @@
+topic: The phenomenon of remote mentorship of early-career engineers has measurable,
+  structural variation across organisations and warrants empirical study.
+themes:
+- name: Outcome variation by context
+  supporting_sources:
+  - S01
+  - S03
+- name: Methodological tension between survey and longitudinal designs
+  supporting_sources:
+  - S02
+  - S04
+contradictions:
+- 'S01 and S03 disagree on effect size: survey-based estimates exceed longitudinal
+  estimates by roughly 25%.'
+gaps:
+- No cited source examines outcomes beyond a two-year window.
+- Only one source uses mixed methods; remainder rely on survey or qualitative-only
+  designs.

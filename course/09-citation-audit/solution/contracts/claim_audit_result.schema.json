@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/mini-ars/claim_audit_result.schema.json",
+  "title": "Claim Audit Result (mini-ars)",
+  "description": "Simplified mirror of shared/contracts/passport/claim_audit_result.schema.json. One entry per citation audited.",
+
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["claim_id", "ref_slug", "anchor_kind", "anchor_value", "judgment", "defect_class"],
+  "properties": {
+    "claim_id": { "type": "string", "pattern": "^C-[0-9]{3}$" },
+    "claim_text": { "type": "string" },
+    "ref_slug": { "type": "string", "minLength": 1 },
+    "anchor_kind": { "enum": ["quote", "page", "section", "paragraph", "none"] },
+    "anchor_value": { "type": "string" },
+    "judgment": { "enum": ["SUPPORTED", "UNSUPPORTED", "AMBIGUOUS", "RETRIEVAL_FAILED"] },
+    "defect_class": { "enum": ["OK", "CLAIM-NOT-SUPPORTED", "ANCHORLESS", "FABRICATED-REFERENCE", "RETRIEVAL_FAILED"] }
+  }
+}

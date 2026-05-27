@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/mini-ars/passport.schema.json",
+  "title": "Material Passport (mini-ars)",
+  "description": "Schema 9 mini-version. Append-only reset_boundary ledger with kind=boundary and kind=resume entries.",
+
+  "type": "object",
+  "additionalProperties": false,
+
+  "required": ["schema_version", "verification_status", "reset_boundary"],
+
+  "properties": {
+    "schema_version": { "const": "9-mini" },
+    "verification_status": { "enum": ["UNVERIFIED", "SUSPECTED", "VERIFIED"] },
+    "reset_boundary": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ledger_entry" }
+    }
+  },
+
+  "$defs": {
+    "ledger_entry": {
+      "oneOf": [
+        { "$ref": "#/$defs/boundary_entry" },
+        { "$ref": "#/$defs/resume_entry" }
+      ]
+    },
+    "boundary_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "hash", "generated_at", "stage", "next", "session_marker"],
+      "properties": {
+        "kind": { "const": "boundary" },
+        "hash": { "type": "string", "pattern": "^[0-9a-f]{12}$" },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "stage": { "type": "integer", "minimum": 0 },
+        "next": { "type": "integer", "minimum": 0 },
+        "session_marker": { "type": "string", "minLength": 1 }
+      }
+    },
+    "resume_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "consumes_hash", "generated_at", "session_marker"],
+      "properties": {
+        "kind": { "const": "resume" },
+        "consumes_hash": { "type": "string", "pattern": "^[0-9a-f]{12}$" },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "session_marker": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

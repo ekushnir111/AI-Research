@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/mini-ars/skill_frontmatter.schema.json",
+  "title": "mini-ars SKILL.md frontmatter",
+  "description": "Required frontmatter shape for any mini-ars skill. Mirrors the conventions of real ARS at v3.9.4.2 with the fields a Module-01 learner is expected to fill in.",
+
+  "type": "object",
+  "additionalProperties": false,
+
+  "required": ["name", "description", "metadata"],
+
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*[a-z0-9]$",
+      "description": "Kebab-case skill identifier. Must match the parent folder name."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 80,
+      "pattern": "Triggers on:",
+      "description": "One-paragraph dispatcher bait. Must contain the substring 'Triggers on:' followed by a keyword list."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "last_updated",
+        "status",
+        "data_access_level",
+        "task_type"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "last_updated": {
+          "type": "string",
+          "format": "date"
+        },
+        "status": {
+          "enum": ["active", "experimental", "deprecated"]
+        },
+        "data_access_level": {
+          "enum": ["raw", "redacted", "verified_only"]
+        },
+        "task_type": {
+          "enum": ["open-ended", "outcome-gradable"]
+        },
+        "related_skills": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    }
+  }
+}

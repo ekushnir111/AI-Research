@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/mini-ars/research_brief.schema.json",
+  "title": "Research Brief (mini-ars)",
+  "description": "Output of mini-ars/research-brief 'quick' mode. Producer: topic_scoper_agent. Consumer: bibliography_strategist_agent (added in Module 05). Cross-field invariants INV-1..INV-3 are lint-enforced in scripts/check_research_brief.py — JSON Schema cannot express them.",
+
+  "type": "object",
+  "additionalProperties": false,
+
+  "required": ["topic", "candidate_questions", "keywords"],
+
+  "properties": {
+    "topic": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 280,
+      "description": "One-sentence research statement in present-tense indicative voice."
+    },
+    "candidate_questions": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Exactly three candidate research questions with FNR scores.",
+      "items": { "$ref": "#/$defs/candidate_question" }
+    },
+    "keywords": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "Exactly five search keywords (INV-2 enforces 5; schema enforces shape).",
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 80
+      }
+    }
+  },
+
+  "$defs": {
+    "candidate_question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "feasible", "novel", "relevant", "avg"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^Q[1-3]$",
+          "description": "Question identifier — Q1, Q2, or Q3."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 240
+        },
+        "feasible": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "novel":    { "type": "integer", "minimum": 1, "maximum": 5 },
+        "relevant": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "avg":      { "type": "number",  "minimum": 1, "maximum": 5 }
+      }
+    }
+  }
+}

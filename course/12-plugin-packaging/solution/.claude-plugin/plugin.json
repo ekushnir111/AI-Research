@@ -1,0 +1,13 @@
+{
+  "name": "mini-ars",
+  "version": "0.1.0",
+  "description": "Pedagogical mini-version of Academic Research Skills (Imbad0202/academic-research-skills). Built across the ARS course; 1 skill, 3 modes, full mini-orchestrator.",
+  "author": {
+    "name": "ARS Course Learner",
+    "url": "https://github.com/<you>"
+  },
+  "homepage": "https://github.com/<you>/mini-ars",
+  "repository": "https://github.com/<you>/mini-ars",
+  "license": "CC-BY-NC-4.0",
+  "keywords": ["research", "education", "ars-course", "academic"]
+}

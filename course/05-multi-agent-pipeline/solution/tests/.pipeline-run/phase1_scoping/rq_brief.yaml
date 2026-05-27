@@ -1,0 +1,29 @@
+topic: The phenomenon of remote mentorship of early-career engineers has measurable,
+  structural variation across organisations and warrants empirical study.
+candidate_questions:
+- id: Q1
+  text: How does remote mentorship of early-career engineers vary by team size?
+  feasible: 4
+  novel: 3
+  relevant: 5
+  avg: 4.0
+- id: Q2
+  text: What practices predict positive outcomes in remote mentorship of early-career
+    engineers?
+  feasible: 4
+  novel: 4
+  relevant: 5
+  avg: 4.33
+- id: Q3
+  text: What is the long-term effect of remote mentorship of early-career engineers
+    on retention?
+  feasible: 3
+  novel: 4
+  relevant: 5
+  avg: 4.0
+keywords:
+- remote mentorship of early-career engineers survey
+- remote mentorship of early-career engineers outcomes
+- remote mentorship of early-career engineers qualitative study
+- remote mentorship of early-career engineers mixed methods
+- remote mentorship of early-career engineers longitudinal
